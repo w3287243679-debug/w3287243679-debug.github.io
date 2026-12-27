@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="温丽婷，2027 届产品设计本科生，求职方向为 ToB AI 产品经理。查看智慧园区 AI 设备运维辅助助手、中山青年驿站小程序及企业设计作品。">
+<meta name="description" content="温丽婷，2027 届产品设计本科生，求职方向为 ToB AI 产品经理。查看智慧园区 AI 设备运维辅助助手、中山青年驿站小程序、多模态 AI 采购订单核对助手及企业设计作品。">
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
@@ -730,7 +730,160 @@ body[data-reading] .skip{display:none}
 }
 
 
-picture.native-image{display:contents}dialog:not([open]){display:none}dialog.legacy-open{display:block;position:fixed;inset:0;z-index:9999;margin:auto;max-height:96vh;box-shadow:0 0 0 100vmax #10182499} .media .direct-link{display:block;margin:auto;padding:2rem;color:#1554a7;text-decoration:underline;background:white}</style>
+picture.native-image{display:contents}dialog:not([open]){display:none}dialog.legacy-open{display:block;position:fixed;inset:0;z-index:9999;margin:auto;max-height:96vh;box-shadow:0 0 0 100vmax #10182499} .media .direct-link{display:block;margin:auto;padding:2rem;color:#1554a7;text-decoration:underline;background:white}
+/* 采购订单核对助手 */
+.po-cover{aspect-ratio:1.62;background:#eeebfa}
+.po-paper,.po-slip{display:block;position:absolute;background:#fff;border-radius:1.25cqw;box-shadow:0 2cqw 4.9cqw -1cqw #2c205724,0 .12cqw .48cqw #2c205713;overflow:hidden;transition:transform .35s}
+.po-paper{width:73%;top:9.5%;left:6%}
+.po-paper img,.po-original img{width:100%;height:auto}
+.po-slip{width:52%;right:8%;bottom:12%;font-size:2.52cqw;font-variant-numeric:tabular-nums;line-height:1.6;padding:2.3cqw 3.25cqw 2.85cqw;color:#252239}
+.po-slip>span{display:grid;grid-template-columns:39% auto;align-items:center}
+.po-slip>span+span{margin-top:1.18cqw}
+.po-slip>span b{font-weight:550}
+.po-slip .po-topline{display:flex;justify-content:space-between;margin-bottom:2.1cqw;border-bottom:1px solid #e4e0f2;padding-bottom:1.55cqw;font:600 2.55cqw/1.5 Consolas,monospace}
+.po-slip .po-topline b{font:600 2.75cqw/1.5 var(--title-font);color:#6444ad}
+.po-cover:hover .po-slip{transform:translateY(-.8cqw)}
+.po-cover:hover .po-paper{transform:translateX(-.6cqw)}
+#case-purchase{--case:#6245a8;--accent:#503391;--tint:#f5f3fb;--thin:#ded8ee}
+#case-purchase :is(.po-meter,.po-results,.po-tally,.po-reports,#po-form){font-variant-numeric:tabular-nums}
+.po-evidence,.po-reports{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:clamp(1.6rem,4vw,4rem);margin-top:2.3rem}
+.po-evidence figure{margin:0}
+.po-original{padding:4%;background:#eeebfa}
+.po-original img{box-shadow:0 4px 14px #2b1b6021}
+.po-evidence figcaption{margin-top:.6rem}
+.po-tally h3,.po-form-head h3{display:flex;gap:.65em;align-items:baseline;flex-wrap:wrap}
+.po-tally h3 span,.po-form-head h3 span{color:var(--muted);font:500 .96rem/1.5 Consolas,monospace}
+.po-tally dl{margin-block:1rem 1.35rem}
+.po-tally dl>div{display:grid;grid-template-columns:minmax(5em,27%) 1fr;border-top:1px solid var(--light);padding:.72rem 0 .58rem;line-height:1.7}
+.po-tally dt{font-weight:500;font-size:.955rem;line-height:1.85;color:#515461}
+.po-tally dd strong{display:block;font-size:.94rem;color:var(--case)}
+.po-tally dl>div:nth-child(2) strong{color:#54565d;font-weight:500}
+.po-meter{display:grid;grid-template-columns:437fr 163fr;gap:2px;border-radius:4px;overflow:hidden;font-weight:600;color:white;font-size:.94rem;white-space:nowrap}
+.po-meter span{padding:.7rem .26rem;text-align:center;background:#544095}
+.po-meter span+span{background:#eae3fb;color:#392467}
+.po-run,#po-form{margin-top:2.15rem;background:var(--tint);border-radius:5px;padding:clamp(1.2rem,3.4vw,2.9rem)}
+.po-run-head,.po-form-head,.po-buttons,.po-run-head label,.po-version{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1.25rem;flex-wrap:wrap}
+.po-run-head label{font-size:.95rem;color:#525362;gap:.7rem}
+.po-run-head{margin-bottom:1.45rem}
+.po-route{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15rem .9rem;position:relative;margin-top:1.6rem;padding-left:1.45rem;line-height:1.6}
+.po-route span{color:#646076;font-size:.91rem}
+.po-route:before{content:"";position:absolute;left:0;top:.52rem;width:.56rem;height:.56rem;background:var(--case);border-radius:2px}
+.po-loop{position:relative;background:#fff;border:1px solid var(--thin);border-radius:6px;padding:1.24rem 1.55rem;margin-top:1.48rem}
+.po-loop .po-route{margin:0;padding:0;color:var(--accent)}
+.po-loop .po-route:before{content:none}
+.po-loop:before,.po-loop:after,.po-route+.po-route:after{content:"";position:absolute;top:-1.53rem;left:.2rem;height:1.53rem;width:1px;background:#aaa1c8}
+.po-loop:after{top:100%;height:1.56rem}
+.po-route+.po-route:after{top:-1.3rem;left:.25rem}
+.po-loop .po-nodes{margin:1rem 0 0}
+.po-route+.po-output{margin-top:.6rem}
+.po-guard{margin-top:1.45rem;border-block:1px solid var(--light)}
+.po-guard summary{cursor:pointer;font-weight:600}
+.po-guard p{max-width:47em;padding-bottom:1.25rem}
+#po-sample{max-width:100%;border-color:var(--thin);border-radius:5px;min-height:44px;appearance:none;-webkit-appearance:none;padding:.5rem 2.1rem .5rem .9rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23423956' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-position:right .78rem center;background-repeat:no-repeat;background-size:.96em}
+.po-nodes{margin:1.95rem 0 1.5rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;list-style:none;padding:0}
+.po-nodes li{border-top:1px solid var(--thin);padding-top:1.12rem;position:relative}
+.po-nodes li+li:before{content:"→";position:absolute;left:-13%;top:2.5rem;font-size:1.28rem;color:var(--case)}
+.po-nodes li>span,.po-version{font-size:.92rem;font-weight:550;color:var(--case)}
+.po-nodes li h3{font-size:clamp(1.13rem,1.5vw,1.32rem);margin:.45em 0}
+.po-nodes li p,.po-reports article p,.po-output p,.po-feedback p{font-size:1rem;line-height:1.8}
+.po-output{display:flex;flex-wrap:wrap;align-items:baseline;gap:.32rem 1.25rem;background:white;padding:1rem 1.25rem;border-radius:4px}
+.po-output strong,.po-feedback strong{color:var(--accent);white-space:nowrap}
+.po-output p{flex:1 1 15rem}
+.po-reports{grid-template-columns:1fr 1fr;align-items:stretch;gap:1.22rem}
+.po-reports article{padding:clamp(1.3rem,2.5vw,2.3rem);background:#f5f6f7;border-radius:5px}
+.po-reports article+article{background:var(--tint)}
+.po-version{color:#5f6271;font-weight:400;border-bottom:1px solid #10182821;padding-bottom:1rem}
+.po-version b{font:600 1rem/1.3 Consolas,monospace;color:var(--ink)}
+.po-reports article+article :is(h3,b){color:var(--accent)}
+.po-reports h3{font-size:clamp(1.07rem,1.48vw,1.32rem);margin:1.15em 0 .72em}
+.po-reports p+p,.po-feedback p{margin-top:.44em}
+#case-purchase .po-result-title{margin-top:clamp(2.3rem,4vw,3.6rem);font-size:clamp(1.48rem,2.6vw,2.12rem)}
+.po-result-title+.lead-copy{margin-top:.8em}
+.po-results{margin-top:1.65rem}
+.po-results table{width:100%;text-align:left;border-collapse:collapse;color:#30333c;line-height:1.7}
+.po-results th,.po-results td{padding:1rem .8rem;border-bottom:1px solid var(--light);vertical-align:baseline}
+.po-results th{font-weight:600;white-space:nowrap}
+.po-results thead{background:#f6f6f8;font-size:.94rem}
+.po-results td:not(:last-child){white-space:nowrap;font-weight:600;color:var(--accent)}
+.po-source{color:var(--case);text-decoration:underline;text-underline-offset:.18em;font-weight:600}
+.po-form-head{margin-bottom:1.55rem}
+.po-row{display:grid;align-items:center;gap:1.5%;grid-template-columns:11% 16% 1fr minmax(17.4rem,32%);padding:1.35rem 0;border-top:1px solid var(--thin);line-height:1.68}
+.po-labels{padding:.5rem 0 .84rem;border-top:none;font-size:.91rem;color:#666475}
+.po-row small{display:none}
+.po-choice{display:grid;grid-template-columns:1fr 1fr 1.15fr;background:#fff;border:1px solid #c5bedb;border-radius:6px;padding:3px;gap:3px}
+.po-choice label{position:relative;cursor:pointer;text-align:center}
+#po-form .po-choice input{position:absolute;top:0;left:0;opacity:0;margin:0;min-height:0;width:1px;height:1px;padding:0;border:0}
+.po-choice label span{display:grid;place-items:center;min-height:40px;padding:.2rem .15rem;border-radius:4px;font-size:.944rem;color:#443b55}
+.po-choice label:hover span{background:var(--tint)}
+.po-choice input:focus-visible+span{outline:2px solid var(--case);outline-offset:2px}
+.po-choice input:checked+span{background:var(--case);color:white;font-weight:600}
+.po-buttons{justify-content:flex-start;gap:.4rem 1.3rem;padding-top:1.5rem;border-top:1px solid var(--thin)}
+#po-progress{color:#545661;font-size:.94rem;margin-left:auto}
+.po-feedback{margin-top:1.2rem;padding:1.15rem 1.4rem;background:#fff;border-radius:5px;scroll-margin-bottom:1rem}
+.po-feedback:focus{outline:none}
+@media(max-width:970px){
+ .po-row{grid-template-columns:12% 16% 1fr 14.25rem}
+ .po-evidence{grid-template-columns:1fr 1fr}
+ .po-tally dl>div{font-size:.93rem}
+ .po-meter{font-size:.83rem}
+ .po-nodes li+li:before{font-size:1rem}
+}
+@media(max-width:820px){
+ #case-purchase .chapter h2 .clause{display:block}
+ .po-evidence,.po-reports,.po-nodes{grid-template-columns:1fr;gap:1.3rem;margin-top:1.5rem}
+ .po-tally dl>div{font-size:1rem}
+ .po-run-head{align-items:stretch;flex-direction:column;gap:1rem}
+ .po-run-head label{justify-content:flex-start}
+ .po-nodes li{padding-top:.95rem}
+ .po-nodes li h3{margin:.28em 0}
+ .po-nodes li+li:before{content:none}
+ .po-row{display:block}
+ .po-row b{font-size:1.09rem}
+ .po-row>span{display:grid;grid-template-columns:6.3em 1fr;font-size:.96rem;gap:.5em;margin-top:.4rem}
+ .po-row small{display:inline-block;color:#61616e;font-size:.94em}
+ .po-choice{margin-top:.9rem}
+ .po-labels{display:none}
+ .po-results table,.po-results tbody{display:block}
+ .po-results thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .po-results tr{display:grid;grid-template-columns:auto 1fr 1fr;gap:.7rem .3rem;align-items:baseline;border-block-start:1px solid var(--light);padding:1.2rem 0}
+ .po-results th,.po-results td{padding:0;border:0;font-size:.92rem}
+ .po-results td:not(:last-child){text-align:right}
+ .po-results td:nth-child(2):before{content:"报告 "}
+ .po-results td:nth-child(3):before{content:"复核 "}
+ .po-results td:last-child{grid-column:1/-1;font-size:1rem}
+ .po-results table{border-bottom:1px solid var(--light)}
+}
+@media(max-width:570px){
+ .po-loop{padding:1.05rem}
+ .po-route span{font-size:.88rem}
+ .po-route{gap:.2rem .6rem}
+ #po-title span{display:block}
+ #purchase-title span+span:before{content:none}
+ #purchase-title{font-size:min(6.85vw,2.1rem)}
+ .po-tally h3{align-items:baseline}
+ .po-tally dl>div,.po-tally dl dt,.po-tally dd strong{font-size:.91rem}
+ .po-form-head{margin-bottom:.75rem;gap:0}
+ .po-form-head h3{font-size:1.06rem}
+ .po-form-head h3 span{font-size:.85rem}
+ .po-run,#po-form{padding:1.3rem 1rem}
+ .po-slip{right:10.5%;bottom:12%;width:61%;font-size:3.12cqw}
+ .po-slip .po-topline,.po-slip .po-topline b{font-size:3cqw}
+ .po-slip .po-topline{margin-bottom:1.25cqw}
+ .po-cover .expand{right:2.6%;bottom:5%;width:29px;height:29px}
+ .po-feedback,.po-output{padding:1rem}
+ .po-buttons{gap:.3rem 1rem}
+ #po-progress{font-size:.85rem}
+ .po-buttons .primary{padding-inline:1.05rem}
+}
+@media(max-width:410px){
+ .po-meter{font-size:.78rem}
+ .po-results th,.po-results td:not(:last-child){font-size:.82rem}
+ .po-form-head{flex-direction:column;align-items:flex-start}
+ #po-progress{width:100%;margin:0;font-size:.9rem}
+ .po-tally dl>div{grid-template-columns:4.8em 1fr}
+}
+@media(prefers-reduced-motion:reduce){.po-cover *{transition:none!important}}
+</style>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -769,7 +922,7 @@ picture.native-image{display:contents}dialog:not([open]){display:none}dialog.leg
    <p class="statement">我把业务需求拆成 AI 工作流，<span>用场景测试明确哪些判断要留给人。</span></p>
    <div class="hero-cta">
     <a class="primary" href="#work">查看作品</a>
-    <a class="outline" data-open="resume" href="./wen-liting-resume.pdf">查看简历</a>
+    <a class="outline" data-open="resume" href="./wen-liting-resume.pdf?v=c557905ec2">查看简历</a>
    </div>
   </div>
  </section>
@@ -777,7 +930,7 @@ picture.native-image{display:contents}dialog:not([open]){display:none}dialog.leg
   <p>这份作品集记录了我如何定义问题、<br>设计并验证 <b>AI</b> 产品方案。</p>
  </div>
  <section id="work" class="projects area wrap" aria-labelledby="work-title">
-  <h2 id="work-title">精选项目</h2><noscript><style>.menu-button,.project .actions a[href^="#case-"]{display:none} .plain-view{margin:1.75rem auto;line-height:2} .plain-view a{color:#1250a4;text-decoration:underline;display:inline-block}</style><section class="plain-view wrap"><h2>项目材料</h2><p>当前浏览器未启用脚本，可直接打开以下材料。</p><p><a href="./wen-liting-resume.pdf">查看简历 PDF</a> · <a href="./workflow.png">AI 运维工作流</a> · <a href="./logic.png">分支逻辑</a> · <a href="./fixes.png">修复记录</a></p><p><a href="./ana01.png">ANA-01</a> · <a href="./ana02.png">ANA-02</a> · <a href="./ana03.png">ANA-03</a> · <a href="./ana04.png">ANA-04</a> · <a href="./ana05.png">ANA-05</a> · <a href="./ana06.png">ANA-06</a> · <a href="./ana07.png">ANA-07</a> · <a href="./ana08.png">ANA-08</a></p><p><a href="./booking.png">入住日期</a> · <a href="./form.png">入住申请</a> · <a href="./fields.png">表单联动</a> · <a href="./review.png">审核进度</a> · <a href="./rooms.png">逐晚房态</a> · <a href="./approval-flow.jpeg">审批流程</a> · <a href="./monitor.png">园区设备监控</a> · <a href="./sos.png">SOS 救援</a> · <a href="./approval.png">审批界面</a></p></section></noscript>
+  <h2 id="work-title">精选项目</h2><noscript><style>.menu-button,.project .actions a[href^="#case-"]{display:none} .plain-view{margin:1.75rem auto;line-height:2} .plain-view a{color:#1250a4;text-decoration:underline;display:inline-block}</style><section class="plain-view wrap"><h2>项目材料</h2><p>当前浏览器未启用脚本，可直接打开以下材料。</p><p><a href="./wen-liting-resume.pdf?v=c557905ec2">查看简历 PDF</a> · <a href="./workflow.png">AI 运维工作流</a> · <a href="./logic.png">分支逻辑</a> · <a href="./fixes.png">修复记录</a></p><p><a href="./ana01.png">ANA-01</a> · <a href="./ana02.png">ANA-02</a> · <a href="./ana03.png">ANA-03</a> · <a href="./ana04.png">ANA-04</a> · <a href="./ana05.png">ANA-05</a> · <a href="./ana06.png">ANA-06</a> · <a href="./ana07.png">ANA-07</a> · <a href="./ana08.png">ANA-08</a></p><p><a href="./booking.png">入住日期</a> · <a href="./form.png">入住申请</a> · <a href="./fields.png">表单联动</a> · <a href="./review.png">审核进度</a> · <a href="./rooms.png">逐晚房态</a> · <a href="./approval-flow.jpeg">审批流程</a> · <a href="./monitor.png">园区设备监控</a> · <a href="./sos.png">SOS 救援</a> · <a href="./approval.png">审批界面</a></p><p><a href="./po-b04.png">采购确认单 B04</a> · <a href="./po-f03.png">采购确认单 F03</a></p></section></noscript>
   <article class="project" id="ops" aria-labelledby="ops-title">
    <div class="brief">
     <div class="meta"><span>个人 AI 产品实践</span><time>2026.11 – 2026.12</time></div>
@@ -838,6 +991,31 @@ picture.native-image{display:contents}dialog:not([open]){display:none}dialog.leg
     <p class="explain">申请人提交住宿信息，经办人在管理端查看每晚的床位状态。</p>
    </div>
   </article>
+  <article class="project" id="purchase" aria-labelledby="purchase-title">
+   <div class="brief">
+    <div class="meta"><span>个人 AI 产品实践</span><time datetime="2026-12">2026.12 – 至今</time></div>
+    <h3 id="purchase-title"><a href="#case-purchase"><span>多模态 AI </span><span>采购订单核对助手</span></a></h3>
+    <p>同一张供应商确认单里，单价涨了，最后一批货也要晚交。我用 Dify 搭建了一个批量核对原型，分别验证报告能否列全差异、采购员看完后能否选全。</p>
+    <p class="facts">两轮单人试测，每轮 4 张模拟单。报告每轮都判断正确，人工复核各选对 <span class="unit">3 张。</span></p>
+    <div class="actions">
+     <a class="primary" href="#case-purchase" aria-label="阅读多模态 AI 采购订单核对助手案例">阅读案例</a>
+     <a class="text-link" href="#po-review">试着核对一单</a>
+    </div>
+    <div class="sub-actions"><button data-gallery="purchase">查看模拟单据</button></div>
+   </div>
+   <div class="work-art">
+    <button class="cover po-cover" data-gallery="purchase" aria-label="放大查看 PO-1027 供应商交货确认单">
+     <span class="po-paper"><img data-image="poB04" src="./po-b04.png" width="2160" height="1480" alt="" loading="lazy"></span>
+     <span class="po-slip" aria-hidden="true">
+      <span class="po-topline">PO-1027 <b>2 项差异</b></span>
+      <span><b>含税单价</b>16.00 → 16.15 元</span>
+      <span><b>第 03 批</b>163 个，晚交 1 天</span>
+     </span>
+     <span class="expand"><svg class="icon"><use href="#open"/></svg></span>
+    </button>
+    <p class="explain">确认总量 600 个，按期可交 <span class="unit">437 个。</span></p>
+   </div>
+  </article>
  </section>
  <section class="experience area wrap" id="experience" aria-labelledby="exp-title">
   <h2 id="exp-title">企业经历</h2>
@@ -871,7 +1049,7 @@ picture.native-image{display:contents}dialog:not([open]){display:none}dialog.leg
    <div class="bio">
     <p>做 AI 产品时，我很在意用户能不能<strong>自己核实每条建议的依据。</strong></p>
     <p>测试运维助手时，我发现报告里缺少参考来源。回查工作流后，我发现检索节点找到了手册，生成报告的模型却没收到文件名。我调整了传给模型的信息，把文档名、片段位置和正文放在一起。复测时，报告能显示引用的手册名称了。</p>
-    <a class="text-link" data-open="resume" href="./wen-liting-resume.pdf"><svg class="icon"><use href="#doc"/></svg>查看完整简历</a>
+    <a class="text-link" data-open="resume" href="./wen-liting-resume.pdf?v=c557905ec2"><svg class="icon"><use href="#doc"/></svg>查看完整简历</a>
    </div>
    <dl class="profile">
     <div><dt>教育</dt><dd>广州理工学院 · 产品设计本科<br>GPA 3.94，专业前 1%</dd></div>
@@ -1017,7 +1195,7 @@ picture.native-image{display:contents}dialog:not([open]){display:none}dialog.leg
     <p class="note">验证只覆盖选定场景的分支和页面输出。要判断真实价值，还需要运维人员标注引用是否适用，评估风险漏判，并对照人工查阅资料所需的时间。</p>
    </div>
   </section>
-  <div class="case-end"><a href="#case-inn"><span>下一个案例</span><strong>中山青年驿站小程序</strong></a><div><a data-open="resume" href="./wen-liting-resume.pdf" class="outline">查看简历</a><a class="text-link" href="#ops">返回项目列表</a></div></div>
+  <div class="case-end"><a href="#case-inn"><span>下一个案例</span><strong>中山青年驿站小程序</strong></a><div><a data-open="resume" href="./wen-liting-resume.pdf?v=c557905ec2" class="outline">查看简历</a><a class="text-link" href="#ops">返回项目列表</a></div></div>
  </div>
 </main>
 
@@ -1128,14 +1306,144 @@ picture.native-image{display:contents}dialog:not([open]){display:none}dialog.leg
    </details>
    <div class="aside-split"><h3>为什么不在提交时就留床？</h3><p>如果一提交就留床，最后一张床可能在补材料期间一直空着，其他学生却申请不到。我选择在终审通过时再留床。万一等待期间床位已满，系统会保留原申请，并通知学生可以改期。</p></div>
   </section>
-  <div class="case-end"><a href="#case-ai"><span>另一个案例</span><strong>智慧园区 AI 设备运维辅助助手</strong></a><div><a data-open="resume" href="./wen-liting-resume.pdf" class="outline">查看简历</a><a class="text-link" href="#inn">返回项目列表</a></div></div>
+  <div class="case-end"><a href="#case-ai"><span>另一个案例</span><strong>智慧园区 AI 设备运维辅助助手</strong></a><div><a data-open="resume" href="./wen-liting-resume.pdf?v=c557905ec2" class="outline">查看简历</a><a class="text-link" href="#inn">返回项目列表</a></div></div>
+ </div>
+</main>
+
+<main class="reader" id="case-purchase" aria-labelledby="po-title" hidden>
+ <header class="reader-bar">
+  <div class="reader-width">
+   <a class="signature" href="#top" aria-label="温丽婷，返回首页">Wen Liting<span>.</span></a>
+   <nav aria-label="采购订单核对助手案例目录"><a href="#po-order">订单拆解</a><a href="#po-flow">工作流</a><a href="#po-trials">试测复盘</a><a href="#po-review">逐项复核</a></nav>
+   <a class="back-home" href="#purchase">返回项目列表</a>
+  </div>
+ </header>
+ <div class="reader-width">
+  <div class="case-title">
+   <div class="meta"><span>个人 AI 产品实践</span><time datetime="2026-12">2026.12 – 至今</time></div>
+   <h1 id="po-title" tabindex="-1"><span>多模态 AI </span><span>采购订单核对助手</span></h1>
+   <p>供应商发来一张分批交货的确认单，采购员要对着原单逐项查价格、数量和交期。我让模型读图，程序按规则比对，再由采购员复核。试测里，报告列全了差异，最后提交时却漏选了一项。</p>
+   <div class="case-links"><a href="#po-review" class="primary">试着核对一单</a><a href="#po-trials" class="text-link">查看试测结果</a></div>
+   <p class="credit">我独立梳理核对规则、搭建 Dify 工作流并完成试测。原型使用模拟订单，未接入企业采购系统。</p>
+  </div>
+  <section class="chapter" id="po-order">
+   <div class="chapter-mark">01　订单拆解<span>模拟单据 B04</span></div>
+   <h2>600 个都确认了，<span class="clause">能按期交多少？</span></h2>
+   <p class="lead-copy">原采购单要求最晚 12 月 26 日交齐 600 个。供应商把前两批排在了截止日，最后一批排在了 <span class="unit">27 日。</span>如果只看合计行，就会漏掉这一天的延期。</p>
+   <div class="po-evidence">
+    <figure>
+     <button class="cover po-original" data-gallery="purchase" aria-label="放大 B04 供应商交货确认单">
+      <img data-image="poB04" src="./po-b04.png" width="2160" height="1480" alt="B04 确认单，12 月 26 日分两批交 209 个和 228 个，27 日再交 163 个。" loading="lazy">
+      <span class="expand"><svg class="icon"><use href="#open"/></svg></span>
+     </button>
+     <figcaption>供应商交货确认单 · B04　点击查看原图</figcaption>
+    </figure>
+    <div class="po-tally">
+     <h3>原采购单 <span>PO-1027　/　B205</span></h3>
+     <dl>
+      <div><dt>含税单价</dt><dd>16.00 元/个 → 16.15 元/个<strong>每个上涨 0.15 元</strong></dd></div>
+      <div><dt>确认总量</dt><dd>209 ＋ 228 ＋ 163 ＝ 600 个<strong>与原单一致</strong></dd></div>
+      <div><dt>最晚交期</dt><dd>12 月 26 日 → 12 月 27 日<strong>第 03 批的 163 个晚交 1 天</strong></dd></div>
+     </dl>
+     <div class="po-meter" aria-label="600 个中有 437 个按期，163 个延期"><span>按期 437 个</span><span>延期 163 个</span></div>
+    </div>
+   </div>
+   <p class="pull">这 163 个已经有了承诺日期，采购员要追问能否提前交。如果供应商只确认了 437 个，就要先问剩下的 163 个能否供货。两种情况需要分开提示。</p>
+  </section>
+  <section class="chapter" id="po-flow">
+   <div class="chapter-mark">02　工作流<span>Dify Workflow</span></div>
+   <h2>让模型读表，<span class="clause">让程序按规则算</span></h2>
+   <p class="lead-copy">采购员一次可以上传 1 至 4 张图片。我用迭代节点逐张处理，让模型把每批明细转成 JSON，再用 Python 查询原单、按规则核对。报告保留原文件名和上传序号，方便回看。</p>
+   <div class="po-run">
+    <div class="po-run-head">
+     <h3>V0.4 工作流</h3>
+     <label>切换样单<select id="po-sample"><option value="b04">B04 · 分批交货</option><option value="b02">B02 · 查无原单</option><option value="blur">06 · 数量模糊</option></select></label>
+    </div>
+    <div class="po-route"><b>上传确认单</b><span>1 至 4 张图片</span></div>
+    <div aria-live="polite" aria-atomic="true">
+     <div class="po-loop">
+     <div class="po-route"><b>逐张核对确认单</b><span>串行迭代</span></div>
+     <ol class="po-nodes">
+      <li><span>01　多模态模型</span><h3>识别单张确认单</h3><p>读出 PO-1027、单价 16.15 元和三批明细。跳过合计行，防止数量算两遍。</p></li>
+      <li><span>02　Python</span><h3>查询对应采购单</h3><p>找到物料 B205。含税单价 16.00 元，订购 600 个，最晚 12 月 26 日交齐。</p></li>
+      <li><span>03　Python</span><h3>核对单张采购单</h3><p>先合计三批数量，再逐批比较承诺日期和截止日。按期可交 437 个，确认总量仍为 600 个。</p></li>
+     </ol>
+     </div>
+     <div class="po-route"><b>批量核对结果汇总</b><span>Python 分组与排序</span></div>
+     <div class="po-route"><b>输出批量核对报告</b><span>当前样单节选</span></div>
+     <div class="po-output"><strong>发现差异</strong><p>请复核含税单价和第 03 批交期。总量一致。</p></div>
+    </div>
+    <p class="note">按 Dify V0.4 工程的实际节点整理，切换样单可查看不同处理路径。示例使用模拟数据。</p>
+   </div>
+   <p class="lead-copy">我把处理失败、待人工核实、发现差异和核对一致的单据分开展示。原型只处理单页、单物料、同一含税单价的人民币确认单。看不清的数字留空，不按 0 计算。</p>
+   <details class="po-guard"><summary>如果上传 4 张单据，却只返回 3 份结果呢？</summary>
+    <p>如果第二张处理失败，按位置依次配对，就可能把第三张的结果配给第二张。我在汇总节点先核对上传数和返回数。两者不一致时，整批转为待人工核实，提示检查失败项并单独重试。</p>
+   </details>
+  </section>
+  <section class="chapter" id="po-trials">
+   <div class="chapter-mark">03　试测复盘<span>V0.3 → V0.4</span></div>
+   <h2>报告写了两项，<span class="clause">复核时只选了一项</span></h2>
+   <p class="lead-copy">V0.3 复测时，B04 的报告已经写了晚交和涨价，提交时却只勾了涨价。我在 V0.4 把差异项数和字段名放到最前面，补上原单对照。同属「发现差异」的单据，差异项多的排在前面。</p>
+   <div class="po-reports">
+    <article>
+     <div class="po-version"><b>V0.3</b> B04 · 报告摘录</div>
+     <h3>模拟订单 PO-1027　物料 B205</h3>
+     <p>批次 03 预计晚交 1 天，涉及 163 个。</p><p>含税单价每个上涨 0.15 元。</p>
+    </article>
+    <article>
+     <div class="po-version"><b>V0.4</b> B04 · 同单重跑摘录</div>
+     <h3>2 项差异｜单价有变、交期延后</h3>
+     <p>模拟订单 PO-1027　物料 B205</p>
+     <p><b>1. 单价</b>　原单 16.00 元/个 → 确认 16.15 元/个</p>
+     <p><b>2. 交期</b>　截止 2026-12-26<br>批次 03 承诺 2026-12-27，预计晚交 1 天，涉及 163 个。</p>
+    </article>
+   </div>
+   <h3 class="po-result-title">改完报告，复核时就能选全吗？</h3>
+   <p class="lead-copy">我分别核对了报告内容和最终勾选。两轮各用 4 张不同的模拟单。每轮报告都列对了 4 张，人工复核都选对了 3 张。漏选或多选任何一项，这张单就算错。</p>
+   <div class="po-results">
+    <table>
+     <thead><tr><th scope="col">单人试测</th><th scope="col">报告正确</th><th scope="col">复核正确</th><th scope="col">对照提交记录</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">V0.3 · B 组</th><td>4 / 4</td><td>3 / 4</td><td><button class="po-source" data-gallery="purchase">B04</button> 只选了单价有变，漏了交期延后。</td></tr>
+      <tr><th scope="row">V0.4 · F 组</th><td>4 / 4</td><td>3 / 4</td><td><button class="po-source" data-gallery="purchase" data-idx="1">F03</button> 选对了交期延后，漏了单价有变，多选了总量有差。</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <p class="note">两轮样本不同，只有一人参与。记录能说明选错了哪一项，无法判断是漏看、理解有误还是误触，也不足以证明稳定提效。</p>
+   <p class="pull">F 组总共用了 190.1 秒，其中 146.6 秒花在人工复核上。下一步，我想先观察采购员怎样对照原图、又在哪一步改了选择。</p>
+  </section>
+  <section class="chapter" id="po-review">
+   <div class="chapter-mark">04　逐项复核<span>下一版设想 · 待验证</span></div>
+   <h2>把三个判断分开，<span class="clause">能减少错选吗？</span></h2>
+   <p class="lead-copy">用 F03 试一次。分别确认单价、总量和交期，拿不准的字段可以先选「看不清」，留给人工核实。</p>
+   <form id="po-form" autocomplete="off">
+    <div class="po-form-head"><h3>PO-1028 <span>物料 C306</span></h3><button type="button" class="proof-link" data-gallery="purchase" data-idx="1">查看 F03 原图 <svg class="icon"><use href="#open"/></svg></button></div>
+    <div class="po-row po-labels" aria-hidden="true"><span>核对项</span><span>原采购单</span><span>供应商确认单</span><span>你的判断</span></div>
+    <div class="po-row" role="group" aria-labelledby="po-price" aria-describedby="po-price-orig po-price-confirm">
+     <b id="po-price">含税单价</b><span id="po-price-orig"><small>原采购单</small>8.50 元/个</span><span id="po-price-confirm"><small>供应商确认单</small>8.65 元/个</span>
+     <div class="po-choice"><label><input type="radio" name="price" value="same" required><span>一致</span></label><label><input type="radio" name="price" value="changed" required><span>有变</span></label><label><input type="radio" name="price" value="unknown" required><span>看不清</span></label></div>
+    </div>
+    <div class="po-row" role="group" aria-labelledby="po-qty" aria-describedby="po-qty-orig po-qty-confirm">
+     <b id="po-qty">确认总量</b><span id="po-qty-orig"><small>原采购单</small>800 个</span><span id="po-qty-confirm"><small>供应商确认单</small>三批共 800 个</span>
+     <div class="po-choice"><label><input type="radio" name="qty" value="same" required><span>一致</span></label><label><input type="radio" name="qty" value="changed" required><span>有差</span></label><label><input type="radio" name="qty" value="unknown" required><span>看不清</span></label></div>
+    </div>
+    <div class="po-row" role="group" aria-labelledby="po-date" aria-describedby="po-date-orig po-date-confirm">
+     <b id="po-date">最晚交期</b><span id="po-date-orig"><small>原采购单</small>12 月 25 日</span><span id="po-date-confirm"><small>供应商确认单</small>前两批 25 日交，最后 182 个 26 日交</span>
+     <div class="po-choice"><label><input type="radio" name="date" value="same" required><span>按期</span></label><label><input type="radio" name="date" value="changed" required><span>延后</span></label><label><input type="radio" name="date" value="unknown" required><span>看不清</span></label></div>
+    </div>
+    <div class="po-buttons"><button type="submit" class="primary">核对结果</button><button type="reset" class="text-link">重新选择</button><span id="po-progress">已选 0 / 3 项</span></div>
+    <div class="po-feedback" role="status" tabindex="-1" hidden></div>
+   </form>
+   <p class="note">这是网页交互示意，选择仅在当前页面有效，不会改动原单。下一轮我会用新样单对照两种复核方式，记录漏选、多选和完成时间。</p>
+  </section>
+  <div class="case-end"><a href="#case-ai"><span>回到第一个案例</span><strong>智慧园区 AI 设备运维辅助助手</strong></a><div><a data-open="resume" href="./wen-liting-resume.pdf?v=c557905ec2" class="outline">查看简历</a><a class="text-link" href="#purchase">返回项目列表</a></div></div>
  </div>
 </main>
 
 <dialog id="resume" class="info-dialog" aria-labelledby="resume-title">
- <div class="viewer-head"><h2 id="resume-title">个人简历</h2><a class="pdf-source" data-original href="./wen-liting-resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="打开简历 PDF 原件，新窗口">打开原件</a><a class="primary" data-pdf href="./wen-liting-resume.pdf" download="温丽婷_AI产品经理简历.pdf">下载 PDF</a><button class="close" data-close aria-label="关闭简历"><svg class="icon"><use href="#close"/></svg></button></div>
+ <div class="viewer-head"><h2 id="resume-title">个人简历</h2><a class="pdf-source" data-original href="./wen-liting-resume.pdf?v=c557905ec2" target="_blank" rel="noopener noreferrer" aria-label="打开简历 PDF 原件，新窗口">打开原件</a><a class="primary" data-pdf href="./wen-liting-resume.pdf?v=c557905ec2" download="温丽婷_AI产品经理简历.pdf">下载 PDF</a><button class="close" data-close aria-label="关闭简历"><svg class="icon"><use href="#close"/></svg></button></div>
  <div class="resume-body" tabindex="0" aria-label="简历预览，可滚动阅读">
-  <button class="cv-preview" aria-label="放大简历" aria-pressed="false"><picture class="native-image"><source type="image/webp" srcset="./cv.webp"><img data-image="cv" src="./cv.png" width="1727" height="2442" loading="lazy" alt="温丽婷的 AI 产品经理求职简历原件，含证件照、核心定位、项目经历、实习与企业项目经历、教育背景与综合能力、校园经历"></picture></button>
+  <button class="cv-preview" aria-label="放大简历" aria-pressed="false"><picture class="native-image"><source type="image/webp" srcset="./cv.webp?v=76e16353cf"><img data-image="cv" src="./cv.png?v=32971b01c3" width="1727" height="2442" loading="lazy" alt="温丽婷的 AI 产品经理简历，含智慧园区、采购订单核对、青年驿站三个项目及实习经历、教育背景和专业技能"></picture></button>
  </div>
 </dialog>
 <dialog id="wechat" class="info-dialog" aria-labelledby="wechat-title">
@@ -1162,10 +1470,10 @@ picture.native-image{display:contents}dialog:not([open]){display:none}dialog.leg
 </dialog>
 <div class="toast" role="status" aria-live="polite"></div>
 <script>'use strict';
-const assets={"ana01":"./ana01.webp","ana02":"./ana02.webp","ana03":"./ana03.webp","ana04":"./ana04.webp","ana05":"./ana05.webp","ana06":"./ana06.webp","ana07":"./ana07.webp","ana08":"./ana08.webp","workflow":"./workflow.webp","logic":"./logic.webp","fixes":"./fixes.png","booking":"./booking.png","rooms":"./rooms.png","form":"./form.png","review":"./review.png","fields":"./fields.png","monitor":"./monitor.webp","sos":"./sos.webp","approval":"./approval.png","cv":"./cv.webp","resume":"./wen-liting-resume.pdf","wechat":"./wechat.jpg","approvalFlow":"./approval-flow.jpeg"};
+const assets={"ana01":"./ana01.webp","ana02":"./ana02.webp","ana03":"./ana03.webp","ana04":"./ana04.webp","ana05":"./ana05.webp","ana06":"./ana06.webp","ana07":"./ana07.webp","ana08":"./ana08.webp","workflow":"./workflow.webp","logic":"./logic.webp","fixes":"./fixes.png","booking":"./booking.png","rooms":"./rooms.png","form":"./form.png","review":"./review.png","fields":"./fields.png","monitor":"./monitor.webp","sos":"./sos.webp","approval":"./approval.png","cv":"./cv.webp?v=76e16353cf","resume":"./wen-liting-resume.pdf?v=c557905ec2","wechat":"./wechat.jpg","approvalFlow":"./approval-flow.jpeg"};
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 const icon=(id)=>'#'+id;
-const pngs={"ana01":"./ana01.png","ana02":"./ana02.png","ana03":"./ana03.png","ana04":"./ana04.png","ana05":"./ana05.png","ana06":"./ana06.png","ana07":"./ana07.png","ana08":"./ana08.png","workflow":"./workflow.png","logic":"./logic.png","monitor":"./monitor.png","sos":"./sos.png","cv":"./cv.png"};
+const pngs={"ana01":"./ana01.png","ana02":"./ana02.png","ana03":"./ana03.png","ana04":"./ana04.png","ana05":"./ana05.png","ana06":"./ana06.png","ana07":"./ana07.png","ana08":"./ana08.png","workflow":"./workflow.png","logic":"./logic.png","monitor":"./monitor.png","sos":"./sos.png","cv":"./cv.png?v=32971b01c3"};
 function usePlain(img){const id=img.dataset.image;if(!pngs[id]||img.dataset.plain)return;img.dataset.plain='1';const source=img.parentElement && img.parentElement.querySelector('source');if(source)source.remove();img.src=pngs[id]}
 all('img[data-image]').forEach(img=>{img.addEventListener('error',()=>usePlain(img));if(img.complete&&!img.naturalWidth&&img.currentSrc)usePlain(img)});
 all('dialog').forEach(d=>{if(typeof d.showModal==='function')return;d.showModal=function(){this.open=true;this.setAttribute('open','');this.classList.add('legacy-open')};d.close=function(){this.open=false;this.removeAttribute('open');this.classList.remove('legacy-open');this.dispatchEvent(new Event('close'))}});
@@ -1194,6 +1502,60 @@ const groups={
   ['发起审批','PC 管理端 · 发起审批','从紧急程度、团组类型到目的地、出访时间与事由，按申请顺序组织表单，方便经办人在同一页核对。','approval','vertical']
  ]}
 };
+Object.assign(assets,{poB04:'./po-b04.png',poF03:'./po-f03.png'});
+groups.purchase={label:'采购订单核对助手 · 模拟确认单',items:[
+ ['B04 · PO-1027','B04 · 供应商交货确认单','原采购单要求 600 个，单价 16.00 元，最晚 12 月 26 日交齐。请对照三行交货计划，合计行只用于核实总量。','poB04','wide'],
+ ['F03 · PO-1028','F03 · 供应商交货确认单','原采购单要求 800 个，单价 8.50 元，最晚 12 月 25 日交齐。请看表格最右列的承诺交货日，右上角是制单日期。','poF03','wide']
+]};
+(()=>{
+ const sample=$('#po-sample'), nodes=all('#po-flow .po-nodes p, #po-flow .po-output strong, #po-flow .po-output p');
+ const examples={
+  b04:nodes.map(el=>el.textContent),
+  b02:['从第 2 张确认单读出订单号 PO-1128，保留原文件名 B02.png。','在模拟订单库中找不到这个订单号。','缺少原单，跳过单价、总量和交期比较，继续处理下一张图片。','待人工核实','请先核对原图上的订单号，再确认采购单是否存在。'],
+  blur:['批次 01 的确认数量看不清。模型保留批次号，将数量留空，并标记为不确定。','按读到的订单号查询原单。原单上的订购量不能代替供应商的确认量。','检测到数量缺失，不推算缺口。把需要核实的位置写进报告。','待人工核实','请核对批次 01 的确认数量。若原图仍看不清，请向供应商索取清晰确认单。']
+ };
+ function showExample(){nodes.forEach((el,i)=>{el.textContent=examples[sample.value][i]})}
+ sample.addEventListener('change',showExample);
+ showExample();
+
+ const form=$('#po-form'), result=form.querySelector('.po-feedback'), progress=$('#po-progress');
+ const fields=[
+  ['price','含税单价','changed','8.50 元涨到 8.65 元，每个多 0.15 元。'],
+  ['qty','确认总量','same','297 ＋ 321 ＋ 182 ＝ 800 个，与原单一致。按期可交的 618 个只是其中一部分。'],
+  ['date','最晚交期','changed','第 03 批的 182 个承诺 12 月 26 日交，比截止日晚 1 天。']
+ ];
+ function updateProgress(){
+  result.hidden=true;
+  result.replaceChildren();
+  progress.textContent='已选 '+form.querySelectorAll('input:checked').length+' / 3 项';
+ }
+ form.addEventListener('change',updateProgress);
+ form.addEventListener('reset',()=>{result.hidden=true;result.replaceChildren();progress.textContent='已选 0 / 3 项'});
+ updateProgress();
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const selection=new FormData(form);
+  const pending=[],wrong=[];
+  for(const [key,name,right,hint] of fields){
+   const selected=selection.get(key);
+   if(selected==='unknown'){pending.push(name);continue}
+   if(selected!==right)wrong.push(name+'　'+hint);
+  }
+  result.replaceChildren();
+  const add=(tag,copy)=>{const node=document.createElement(tag);node.textContent=copy;result.appendChild(node)};
+  if(!pending.length&&!wrong.length){
+   add('strong','三项都核对正确');
+   add('p','总量仍为 800 个。需要和供应商确认两件事，每个上涨的 0.15 元能否按原价执行，最后 182 个能否提前到 12 月 25 日交货。');
+  }else{
+   add('strong',pending.length?'待人工核实':'再核对一下这'+(wrong.length===1?'一':wrong.length===2?'两':'三')+'项');
+   if(pending.length)add('p',pending.join('、')+'暂不下结论。请放大 F03 原图核实，仍看不清时向供应商索取清晰确认单。');
+   wrong.forEach(copy=>add('p',copy));
+  }
+  result.hidden=false;
+  result.focus({preventScroll:true});
+  result.scrollIntoView({block:'nearest'});
+ });
+})();
 let currentGroup, currentIndex, activeItem, opener;
 const records=[
  ['AT-23','只剩一张床，两份申请同时终审','只确认一份申请，另一份待审并提示改期。'],
@@ -1664,7 +2026,7 @@ function renderPage(){
  }
  let destination=target;
  if(!next&&(!target||target.id==='top')&&history.state?.from===prev?.id){
-  destination=document.getElementById(prev.id==='case-ai'?'ops':'inn');
+  destination=document.getElementById(prev.id==='case-purchase'?'purchase':prev.id==='case-ai'?'ops':'inn');
  }
  if(!destination||destination===next||destination.id==='top')window.scrollTo({top:0,behavior:'instant'});
  else destination.scrollIntoView({block:'start',behavior:'instant'});
@@ -1678,8 +2040,8 @@ document.addEventListener('click',e=>{
  const link=e.target.closest('a[href^="#"]');
  if(!link||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
  const hash=link.hash;
- if(!activePage&&['#case-ai','#case-inn'].includes(hash)){
-  try{history.replaceState({...history.state,from:hash.slice(1)},'')}catch{}
+ if(!activePage&&['#case-ai','#case-inn','#case-purchase','#po-review'].includes(hash)){
+  try{history.replaceState({...history.state,from:hash==='#po-review'?'case-purchase':hash.slice(1)},'')}catch{}
  }
  if(activePage&&hash==='#top'){
   e.preventDefault();
